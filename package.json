@@ -11,6 +11,7 @@
         "astro": "astro",
         "dev": "astro dev",
         "build": "astro build",
+        "build:analyze": "ANALYZE=true astro build",
         "preview": "astro build && wrangler dev",
         "deploy": "astro build && wrangler deploy",
         "spotify:authorize": "node --env-file-if-exists=.env scripts/spotify-authorize.mjs",

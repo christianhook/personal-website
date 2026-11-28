@@ -42,13 +42,16 @@ export default defineConfig({
     vite: {
         plugins: [
             tailwindcss(),
-            /** @type {import('vite').PluginOption} */
-            (
-                visualizer({
-                    emitFile: true,
-                    filename: "stats.html",
-                })
-            ),
+            ...(process.env.ANALYZE === "true"
+                ? [
+                      /** @type {import('vite').PluginOption} */ (
+                          visualizer({
+                              filename: "stats.html",
+                              open: true,
+                          })
+                      ),
+                  ]
+                : []),
             // Pre-bundle deps missing from the Cloudflare adapter's configEnvironment
             // hook, to prevent mid-request dep optimizer reloads that crash the
             // workerd module runner and pollute the browser's module graph.
