@@ -1,6 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
+    accountId: "dd5af7c0da0239712eff03ddffe0284c",
     worker: {
         name: "personal-website",
         compatibilityDate: "2026-09-23",
