@@ -99,17 +99,29 @@ export const upsertEnvValue = (contents, key, value) => {
 };
 
 export const publishRefreshToken = async (refreshToken, runCommand) => {
-    const execute = runCommand ?? runWranglerSecretPut;
-    await execute(["secret", "put", ENV_KEY], refreshToken);
+    const execute = runCommand ?? runCfSecretUpdate;
+    await execute(
+        [
+            "workers",
+            "secrets",
+            "update",
+            ENV_KEY,
+            "--worker",
+            "personal-website",
+            "--type",
+            "secret_text",
+        ],
+        refreshToken
+    );
 };
 
-const runWranglerSecretPut = (args, input) =>
+const runCfSecretUpdate = (args, input) =>
     new Promise((resolve, reject) => {
         const executable = join(
             REPOSITORY_ROOT,
             "node_modules",
             ".bin",
-            process.platform === "win32" ? "wrangler.cmd" : "wrangler"
+            process.platform === "win32" ? "cf.cmd" : "cf"
         );
         const child = spawn(executable, args, {
             cwd: REPOSITORY_ROOT,
@@ -119,7 +131,7 @@ const runWranglerSecretPut = (args, input) =>
         child.once("error", reject);
         child.once("exit", (code) => {
             if (code === 0) resolve();
-            else reject(new Error(`Wrangler exited with code ${code ?? "unknown"}`));
+            else reject(new Error(`cf exited with code ${code ?? "unknown"}`));
         });
         child.stdin.end(input);
     });
