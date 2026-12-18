@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev          # Start development server
 npm run build        # Build for production
-npm run preview      # Build and run with Wrangler (Cloudflare local preview)
+npm run preview      # Build and preview locally with Astro (Cloudflare runtime)
 npm run deploy       # Build and deploy to Cloudflare
 
 npm run lint         # Run ESLint

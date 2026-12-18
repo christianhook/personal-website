@@ -9,14 +9,16 @@ import tseslint from "typescript-eslint";
 export default [
     {
         // Ignore generated files and node_modules
-        ignores: [
-            "dist/**",
-            "node_modules/**",
-            ".astro/**",
-            ".vercel/**",
-            // Ignore Wrangler config (JSONC) so ESLint doesn't try to parse/format it
-            "wrangler.jsonc",
-        ],
+        ignores: ["dist/**", "node_modules/**", ".astro/**", ".vercel/**", ".cloudflare/**"],
+    },
+    // Node.js configuration files
+    {
+        files: ["*.config.{js,mjs,cjs,ts}"],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+            },
+        },
     },
     eslintJs.configs.recommended,
     ...tseslint.configs.recommended,

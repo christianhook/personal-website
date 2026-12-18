@@ -134,11 +134,20 @@ describe("Spotify authorization helper", () => {
         await publishRefreshToken("sensitive-refresh-token", runCommand);
 
         expect(runCommand).toHaveBeenCalledWith(
-            ["secret", "put", "SPOTIFY_REFRESH_TOKEN"],
+            [
+                "workers",
+                "secrets",
+                "update",
+                "SPOTIFY_REFRESH_TOKEN",
+                "--worker",
+                "personal-website",
+                "--type",
+                "secret_text",
+            ],
             "sensitive-refresh-token"
         );
         const firstCall = runCommand.mock.calls.at(0);
-        if (!firstCall) throw new Error("Expected Wrangler invocation");
+        if (!firstCall) throw new Error("Expected cf invocation");
         expect(JSON.stringify(firstCall[0])).not.toContain("sensitive-refresh-token");
     });
 });

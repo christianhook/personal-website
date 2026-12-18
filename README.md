@@ -30,7 +30,7 @@ npm run spotify:authorize
 ```
 
 The command opens Spotify sign-in, saves the resulting refresh token to the ignored `.env`, and
-publishes it to Cloudflare through Wrangler. It never prints the token. Use `--local-only` to skip
+publishes it to Cloudflare through the Cloudflare CLI (`cf`). It never prints the token. Use `--local-only` to skip
 Cloudflare publication, or `--publish-only` to retry publishing the token already stored in
 `.env`.
 
