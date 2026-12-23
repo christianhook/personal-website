@@ -44,7 +44,7 @@
         "@types/luxon": "^3.7.6",
         "@typescript-eslint/parser": "^8.76.0",
         "astro": "^7.5.2",
-        "cf": "^1.1.0",
+        "cf": "^1.2.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-astro": "^3.2.3",
