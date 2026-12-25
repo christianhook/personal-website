@@ -42,7 +42,7 @@
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@types/luxon": "^3.7.6",
-        "@typescript-eslint/parser": "^8.76.0",
+        "@typescript-eslint/parser": "^8.77.0",
         "astro": "^7.5.3",
         "cf": "^1.2.0",
         "eslint": "^10.17.0",
@@ -58,7 +58,7 @@
         "svelte": "^5.63.0",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.76.0",
+        "typescript-eslint": "^8.77.0",
         "vitest": "^5.1.2"
     },
     "overrides": {
