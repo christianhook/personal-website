@@ -33,7 +33,7 @@
         "nanostores": "^1.5.5"
     },
     "devDependencies": {
-        "@astrojs/mdx": "^8.2.0",
+        "@astrojs/mdx": "^8.2.1",
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
         "@astrojs/svelte": "^9.1.7",
@@ -43,7 +43,7 @@
         "@tailwindcss/vite": "^4.3.5",
         "@types/luxon": "^3.7.6",
         "@typescript-eslint/parser": "^8.76.0",
-        "astro": "^7.5.2",
+        "astro": "^7.5.3",
         "cf": "^1.2.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
